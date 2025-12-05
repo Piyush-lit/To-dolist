@@ -1,0 +1,65 @@
+#include <stdio.h>
+
+int main() {
+    int choice;
+    char task[200];
+    FILE *fp;
+
+    while (1) {
+        printf("\n1. Add Task\n");
+        printf("2. View Tasks\n");
+        printf("3. Clear Tasks\n");
+        printf("4. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+        getchar();
+
+        if (choice == 1) {
+            fp = fopen("todo.txt", "a");
+            if (fp == NULL) {
+                printf("Cannot open file.\n");
+                continue;
+            }
+
+            printf("Enter task: ");
+            fgets(task, sizeof(task), stdin);
+            fprintf(fp, "%s", task);
+            fclose(fp);
+            printf("Task added.\n");
+        }
+
+        else if (choice == 2) {
+            fp = fopen("todo.txt", "r");
+            if (fp == NULL) {
+                printf("No tasks found.\n");
+                continue;
+            }
+
+            printf("\nTasks:\n");
+            while (fgets(task, sizeof(task), fp)) {
+                printf("%s", task);
+            }
+            fclose(fp);
+        }
+
+        else if (choice == 3) {
+            fp = fopen("todo.txt", "w");
+            if (fp == NULL) {
+                printf("Could not clear tasks.\n");
+                continue;
+            }
+            fclose(fp);
+            printf("All tasks cleared.\n");
+        }
+
+        else if (choice == 4) {
+            break;
+        }
+
+        else {
+            printf("Invalid choice.\n");
+        }
+    }
+
+    return 0;
+}
